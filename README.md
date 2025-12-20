@@ -40,7 +40,7 @@ links:
 - [Merge Requests (Pull Requests)](https://nofusscomputing.com/git/pytest/simplified/pulls)
 
 
-An ERP with a large emphasis on the IT Service Management (ITSM) and Automation.
+A PyTest plugin to simplify testing classes.
 
 
 ## Contributing

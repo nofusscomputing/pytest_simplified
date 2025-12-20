@@ -51,7 +51,7 @@ classifiers = [
 
 
 [project.entry-points."pytest11"]
-my_pytest_plugin = "src.hooks"
+src = "hooks"
 
 [project.optional-dependencies]
 

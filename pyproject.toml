@@ -1,5 +1,6 @@
 [build-system]
 requires = [
+    "commitizen==3.28.0",
     "setuptools>=80.9.0",
     "setuptools-scm>=9.2.2",
     "wheel",
@@ -14,7 +15,7 @@ build-backend = "setuptools.build_meta"
 name = "pytest-simplified"
 description = "A PyTest plugin to simplify testing classes."
 
-version = "0.0.1"
+version = "0.1.0"
 
 readme = {file = "README.md", content-type = "text/markdown"}
 requires-python = ">=3.11"
@@ -26,7 +27,9 @@ authors = [
 maintainers = [
     { name = "No Fuss Computing", email = "helpdesk@nofusscomputing.com" }
 ]
-dependencies = []
+dependencies = [
+    "pytest>=8.3.5,<9.0.0"
+]
 
 classifiers = [
     # How mature is this project? Common values are
@@ -51,13 +54,7 @@ classifiers = [
 
 
 [project.entry-points."pytest11"]
-src = "hooks"
-
-[project.optional-dependencies]
-
-dev = []
-
-prod = []
+src = "pytest_simplified.plugin"
 
 
 
@@ -74,32 +71,33 @@ Source = "https://github.com/nofusscomputing/pytest_simplified"
 
 [tool.commitizen]
 name = "cz_customize"
-version_provider = "commitizen"
-#
-#  To Do: Migrate .cz.yaml file
-#
+version_provider = "pep621"
+prerelease_offset = 1
+tag_format = "$version"
+update_changelog_on_bump = false
+version_scheme = "semver"
+
+
+[tool.commitizen.customize]
+change_type_map = { "feature" = "Features", "fix" = "Fixes", "refactor" = "Refactoring", "test" = "Tests" }
+change_type_order = [  "BREAKING CHANGE", "feat", "fix", "test", "refactor" ]
+commit_parser = "^(?P<change_type>feat|fix|test|refactor|perf|BREAKING CHANGE)(?:\\((?P<scope>[^()\r\n]*)\\)|\\()?(?P<breaking>!)?:\\s(?P<message>.*)?"
 
 
 
 [tool.setuptools]
-package-dir = {"" = "src"}
+packages = ["pytest_simplified"]
+
+
 
 [tool.setuptools_scm]
-root = 'src'
-
-
-
-[tool.pip-tools]    # https://pip-tools.readthedocs.io/en/stable/
-generate-hashes = false
-
-
-
+root = 'pytest_simplified'
 
 
 
 [tool.pytest.ini_options]
 
-addopts = '--no-migrations --cov --cov-branch --cov-report term --tb=long --verbosity=2 --showlocals src'
+addopts = '--no-migrations --cov --cov-branch --cov-report term --tb=long --verbosity=2 --showlocals pytest_simplified'
 
 junit_family = 'xunit2'
 # -- recommended but optional:

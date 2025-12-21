@@ -89,8 +89,6 @@ The following test fixtures are required to be defined for each test suite:
 
 ## Parameterizing Tests
 
-<!-- With this pattern in mind, `parameterized_class_attributes` is not over-ridden when its defined in multiple classes as would normally be the case. When the tests are generated, All of the `parameterized_class_attributes` found in each class in the inheritence chain are combined, from the lowest class first. -->
-
 To be able to paramertize any test case, the test must be setup to use PyTest. Within the test class the test data is required to be stored in a dictionary prefixed with string `paramaterized_<data_name>`. Variable `<data_name>` is the data key that you will specify within the test method.
 
 Our test setup allows for class inheritance which means you can within each class of the inheritance chain, add the `paramaterized_<data_name>` attribute. If you do this, starting from the lowest base class, each class that specifies the `paramaterized_<data_name>` attribute will be merged. The merge is an overwrite of the classes previous base class, meaning that the classes higher in the chain will overwrite the value of the lower class in the inheritance chain. You can not however remove a key from attribute `paramaterized_<data_name>`.

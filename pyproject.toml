@@ -27,7 +27,9 @@ authors = [
 maintainers = [
     { name = "No Fuss Computing", email = "helpdesk@nofusscomputing.com" }
 ]
-dependencies = []
+dependencies = [
+    "pytest>=8.3.5,<9.0.0"
+]
 
 classifiers = [
     # How mature is this project? Common values are

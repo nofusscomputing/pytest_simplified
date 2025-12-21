@@ -6,3 +6,8 @@ template: project.html
 ---
 
 Contained within are the Pytest related projects from No Fuss Computing.
+
+
+## Projects
+
+- [PyTest Simplified](./simplified/index.md)

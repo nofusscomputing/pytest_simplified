@@ -12,3 +12,5 @@ This release is the moving of the pytest hooks and test suits to this project fr
     - `pytest_simplified.suites.functions.ClassFunctionsTestCases` contains the class function test cases.
 
 - `django.db import models.NOT_PROVIDED` replaced with `pytest_simplified.NOT_USED`.
+
+- moved hook `pytest_pycollect_makeitem` to this module.

@@ -42,6 +42,12 @@ links:
 
 A PyTest plugin to simplify testing classes.
 
+``` bash
+
+pip install pytest-simplified
+
+```
+
 
 ## Contributing
 

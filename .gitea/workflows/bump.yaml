@@ -4,22 +4,19 @@ name: 'Bump'
 
 
 on:
-  workflow_call:
+  workflow_dispatch:
     inputs:
       CZ_PRE_RELEASE:
         default: none
         required: false
         description: Create Pre-Release {alpha,beta,rc,none}
-        type: string
       CZ_INCREMENT:
         default: none
         required: false
-        description: Type of increment to conduct {MAJOR,MINOR,PATCH,none}
-        type: string
-    secrets:
-      WORKFLOW_TOKEN:
-        description: Token used to create the tag (required to trigger 'tag' workflow)
-        required: true
+        description: Type of bump to conduct {MAJOR,MINOR,PATCH,none}
+  push:
+    branches:
+      - 'master'
 
 
 jobs:
@@ -126,12 +123,12 @@ jobs:
           cz changelog --unreleased-version "${{ steps.version-new.outputs.value-out }}"
 
 
-      - name: Upload Release Changelog
-        if: ${{ steps.version-new.outputs.value-out }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: changelog-release
-          path: changelog-release.md
+      # - name: Upload Release Changelog
+      #   if: ${{ steps.version-new.outputs.value-out }}
+      #   uses: actions/upload-artifact@v4
+      #   with:
+      #     name: changelog-release
+      #     path: changelog-release.md
 
 
       - name: Create Release Changelog

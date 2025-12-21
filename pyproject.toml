@@ -63,7 +63,7 @@ src = "pytest_simplified.plugin"
 # Documentation = "https://nofusscomputing.com/projects/pytest/simplified"
 Changelog = "https://github.com/nofusscomputing/pytest_simplified/blob/master/CHANGELOG.md"
 Homepage = "https://nofusscomputing.com/git/pytest/simplified"
-Issues = "https://github.com/nofusscomputing/pytest_simplified/issues"
+Issues = "https://nofusscomputing.com/git/pytest/simplified/issues"
 releasenotes = "https://github.com/nofusscomputing/pytest_simplified/blob/master/Release-Notes.md"
 Source = "https://github.com/nofusscomputing/pytest_simplified"
 

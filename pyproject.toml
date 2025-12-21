@@ -1,5 +1,6 @@
 [build-system]
 requires = [
+    "commitizen=3.28.0",
     "setuptools>=80.9.0",
     "setuptools-scm>=9.2.2",
     "wheel",
@@ -51,13 +52,7 @@ classifiers = [
 
 
 [project.entry-points."pytest11"]
-src = "hooks"
-
-[project.optional-dependencies]
-
-dev = []
-
-prod = []
+src = "pytest_simplified.plugin"
 
 
 
@@ -74,10 +69,17 @@ Source = "https://github.com/nofusscomputing/pytest_simplified"
 
 [tool.commitizen]
 name = "cz_customize"
-version_provider = "commitizen"
-#
-#  To Do: Migrate .cz.yaml file
-#
+version_provider = "pep621"
+prerelease_offset = 1
+tag_format = "$version"
+update_changelog_on_bump = false
+version_scheme = "semver"
+
+
+[tool.commitizen.customize]
+change_type_map = { "feature" = "Features", "fix" = "Fixes", "refactor" = "Refactoring", "test" = "Tests" }
+change_type_order = [  "BREAKING CHANGE", "feat", "fix", "test", "refactor" ]
+commit_parser = "^(?P<change_type>feat|fix|test|refactor|perf|BREAKING CHANGE)(?:\\((?P<scope>[^()\r\n]*)\\)|\\()?(?P<breaking>!)?:\\s(?P<message>.*)?"
 
 
 

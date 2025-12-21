@@ -119,12 +119,12 @@ jobs:
           fi # don't fail the job?? 1=failed test, 2=failed command i.e. switch/flag
 
 
-      - name: Upload build Artifact
-        if: ${{ success() || failure() }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: mkdocs-lint
-          path: artifacts/
+      # - name: Upload build Artifact
+      #   if: ${{ success() || failure() }}
+      #   uses: actions/upload-artifact@v4
+      #   with:
+      #     name: mkdocs-lint
+      #     path: artifacts/
 
 
       - name: Should the Job be force failed?
@@ -145,23 +145,23 @@ jobs:
           fi
 
 
-  lint-reports:
-    name: 'Linting Reports'
-    if: success() || failure()
-    needs:
-      - lint
-    runs-on: ubuntu-latest
-    steps:
+  # lint-reports:
+  #   name: 'Linting Reports'
+  #   if: success() || failure()
+  #   needs:
+  #     - lint
+  #   runs-on: ubuntu-latest
+  #   steps:
 
 
-      - name: Markdown Lint Report
-        if: success() || failure()
-        uses: dorny/test-reporter@v1
-        with:
-          artifact: mkdocs-lint
-          name: Markdown Lint Report
-          path: 'markdown_lint.junit.xml'
-          reporter: java-junit
+  #     - name: Markdown Lint Report
+  #       if: success() || failure()
+  #       uses: dorny/test-reporter@v1
+  #       with:
+  #         artifact: mkdocs-lint
+  #         name: Markdown Lint Report
+  #         path: 'markdown_lint.junit.xml'
+  #         reporter: java-junit
 
 
   # build:

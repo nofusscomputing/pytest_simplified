@@ -14,7 +14,7 @@ build-backend = "setuptools.build_meta"
 name = "pytest-simplified"
 description = "A PyTest plugin to simplify testing classes."
 
-version = "0.0.1"
+version = "0.1.0"
 
 readme = {file = "README.md", content-type = "text/markdown"}
 requires-python = ">=3.11"
@@ -82,24 +82,18 @@ version_provider = "commitizen"
 
 
 [tool.setuptools]
-package-dir = {"" = "src"}
+packages = ["pytest_simplified"]
+
+
 
 [tool.setuptools_scm]
-root = 'src'
-
-
-
-[tool.pip-tools]    # https://pip-tools.readthedocs.io/en/stable/
-generate-hashes = false
-
-
-
+root = 'pytest_simplified'
 
 
 
 [tool.pytest.ini_options]
 
-addopts = '--no-migrations --cov --cov-branch --cov-report term --tb=long --verbosity=2 --showlocals src'
+addopts = '--no-migrations --cov --cov-branch --cov-report term --tb=long --verbosity=2 --showlocals pytest_simplified'
 
 junit_family = 'xunit2'
 # -- recommended but optional:

@@ -31,7 +31,7 @@ This project is hosted on our [Gitea](https://nofusscomputing.com/git/nofusscomp
 ----
 <br>
 
-</div>
+</span>
 
 links:
 

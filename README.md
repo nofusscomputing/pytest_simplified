@@ -14,11 +14,12 @@
 
 ![GitHub forks](https://img.shields.io/github/forks/nofusscomputing/pytest_simplified?logo=github&style=plastic&color=000000&labell=Forks) ![GitHub stars](https://img.shields.io/github/stars/nofusscomputing/pytest_simplified?color=000000&logo=github&style=plastic) ![Github Watchers](https://img.shields.io/github/watchers/nofusscomputing/pytest_simplified?color=000000&label=Watchers&logo=github&style=plastic)
 
+[![PyPI - Downloads](https://img.shields.io/pypi/dm/pytest-simplified?style=plastic&logo=pypi)](https://pypi.org/project/pytest-simplified/)
 
 
 <br>
 
-This project is hosted on our [Gitea](https://nofusscomputing.com/git/nofusscomputing/pytest_simplified) instance and has a read-only copy hosted on [Github](https://nofusscomputing.com/git/nofusscomputing/pytest_simplified)
+This project is hosted on our [Gitea](https://nofusscomputing.com/git/pytest/simplified) instance and has a read-only copy hosted on [Github](https://github.com/nofusscomputing/pytest_simplified)
 
 ----
 

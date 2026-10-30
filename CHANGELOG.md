@@ -1,3 +1,9 @@
+## 1.0.0-rc4 (2026-10-30)
+
+### Fixes
+
+- Dont remove xfail mark from tests
+
 ## 1.0.0-rc3 (2026-01-19)
 
 ### Fixes

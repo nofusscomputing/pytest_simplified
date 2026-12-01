@@ -1,6 +1,7 @@
 import inspect
 import pytest
 import unittest
+import warnings
 
 
 
@@ -223,15 +224,50 @@ def pytest_generate_tests(metafunc):
 
             else:
 
-                deselected_nodeids = getattr(
-                    metafunc.config,
-                    '_deselected_parameterized_nodeids',
-                    set()
+                param_key = str([key for key in fixture_parameters
+                    if str(key).startswith('param_key_')]
                 )
 
-                deselected_nodeids.add(metafunc.definition.nodeid)
+                has_param_key = False
 
-                metafunc.config._deselected_parameterized_nodeids = deselected_nodeids
+                for key, field_test_values in values.items():
+
+                    if param_key.replace('param_key_', '') in field_test_values:
+                        # - If this key is not present in the test values, the
+                        #   test should not be created.
+                        # - If it does exist, chuck a wobbler and tell user, as
+                        #   they are missing test values.
+
+                        has_param_key = True
+
+                        break
+
+
+                if has_param_key:
+
+                    warnings.warn(
+                        str(
+                            "No arg vaules for parameterized test\n "
+                            f"    Test: `{metafunc.definition.nodeid}`\n\n "
+                            f"    values = `{values}`\n "
+                            f"    arg_values = `{arg_values}`\n "
+                            f"    fixture_parameters = `{fixture_parameters}`\n "
+                            f"    ids = `{ids}`\n "
+                        ),
+                        UserWarning
+                    )
+
+                else:
+
+                    deselected_nodeids = getattr(
+                        metafunc.config,
+                        '_deselected_parameterized_nodeids',
+                        set()
+                    )
+
+                    deselected_nodeids.add(metafunc.definition.nodeid)
+
+                    metafunc.config._deselected_parameterized_nodeids = deselected_nodeids
 
         else:
 
@@ -244,6 +280,15 @@ def pytest_generate_tests(metafunc):
             deselected_nodeids.add(metafunc.definition.nodeid)
 
             metafunc.config._deselected_parameterized_nodeids = deselected_nodeids
+
+            warnings.warn(
+                str(
+                    "No Parameters for parameterized test, no values."
+                    f"fixture_parameters = `{fixture_parameters}` "
+                    f"Test: `{metafunc.definition.nodeid}` "
+                ),
+                UserWarning
+            )
 
 
 

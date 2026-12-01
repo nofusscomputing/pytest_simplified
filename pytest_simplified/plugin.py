@@ -135,15 +135,7 @@ def pytest_generate_tests(metafunc):
 
                         continue
 
-                    if key not in values:
-
-                        values.update({
-                            key: base_values[key]
-                        })
-
-                    else:
-
-                        values[key].update( base_values[key] )
+                    values[key].update( base_values[key] )
 
 
                 for key, value in base_values.items():

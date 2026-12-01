@@ -18,7 +18,7 @@ jobs:
     name: 'Lint'
     env:
       MDLINT_PATHS: '"docs/*.md docs/**/*.md docs/**/**/*.md docs/**/**/**/*.md docs/**/**/**/**/**/*.md #CHANGELOG.md !gitlab-ci !website-template"'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     steps:
 
 

@@ -219,9 +219,6 @@ def pytest_generate_tests(metafunc):
 
             if len(arg_values) > 0:
 
-                # Get the test method
-                test_func = getattr(metafunc.cls, metafunc.definition.name, None)
-
                 metafunc.parametrize(
                     argnames = [
                         *fixture_parameters

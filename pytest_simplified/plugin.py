@@ -86,7 +86,11 @@ def pytest_generate_tests(metafunc):
                     fixture_parameters[1] = all_fixture_parameters[i]
 
 
-        parameterized_test = len(fixture_parameters) > 0
+        parameterized_test = len(fixture_parameters) >= 3
+        # these values MUST exist
+        # fixture_parameters[0] = parameterized
+        # fixture_parameters[1] = param_key
+        # fixture_parameters[2] = the dict name
 
 
     if parameterized_test:

@@ -1,3 +1,15 @@
+## 1.0.0-rc5 (2026-12-01)
+
+### feat
+
+- Detect if `param_key_` is present warn user and don't de-select tests
+
+### Refactoring
+
+- dont mark a test as xfail, de-select it
+- a parameterized test will have min three params, so specifically check
+- remove code path that cant be reached
+
 ## 1.0.0-rc4 (2026-10-30)
 
 ### Fixes

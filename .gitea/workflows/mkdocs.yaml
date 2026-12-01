@@ -104,7 +104,24 @@ jobs:
         if: ${{ success() || failure() }}
         shell: bash
         run: |
+          ls -la /;
+
+          echo '******************************************************';
+
           ls -la artifacts/;
+
+          echo '******************************************************';
+
+          echo ${PWD};
+
+          echo '******************************************************';
+
+          echo ${GITHUB_WORKSPACE};
+
+          echo '******************************************************';
+
+          ls -la || true;
+
 
 
       - name: Check if Linting Error Occured

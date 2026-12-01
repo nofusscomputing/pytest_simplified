@@ -223,20 +223,27 @@ def pytest_generate_tests(metafunc):
 
             else:
 
-                pytest.mark.xfail(
-                    reason = 'No Parameters for parameterized test'
-                )(
-                    getattr(metafunc.cls, metafunc.definition.name)
+                deselected_nodeids = getattr(
+                    metafunc.config,
+                    '_deselected_parameterized_nodeids',
+                    set()
                 )
 
+                deselected_nodeids.add(metafunc.definition.nodeid)
+
+                metafunc.config._deselected_parameterized_nodeids = deselected_nodeids
 
         else:
 
-            pytest.mark.xfail(
-                reason = 'No Parameters for parameterized test'
-            )(
-                getattr(metafunc.cls, metafunc.definition.name)
+            deselected_nodeids = getattr(
+                metafunc.config,
+                '_deselected_parameterized_nodeids',
+                set()
             )
+
+            deselected_nodeids.add(metafunc.definition.nodeid)
+
+            metafunc.config._deselected_parameterized_nodeids = deselected_nodeids
 
 
 
@@ -253,3 +260,33 @@ def pytest_pycollect_makeitem(collector, name, obj):
         and not issubclass(obj, unittest.TestCase)    # Don't pickup any django unittest.TestCase
     ):
         return pytest.Class.from_parent(parent=collector, name=name)
+
+
+
+def pytest_collection_modifyitems(session, config, items):
+
+    deselected_nodeids = getattr(
+        config,
+        '_deselected_parameterized_nodeids',
+        set()
+    )
+
+    if not deselected_nodeids:
+        return
+
+    deselected = [
+        item for item in items
+        if any(
+            item.nodeid == nodeid
+            or item.nodeid.startswith(f'{nodeid}[')
+            for nodeid in deselected_nodeids
+        )
+    ]
+
+    items[:] = [
+        item for item in items
+        if item not in deselected
+    ]
+
+    if deselected:
+        config.hook.pytest_deselected(items=deselected)
